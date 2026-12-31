@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Tamiera Guidry | UX / Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef1e8; --bg2:#e3e9da; --surface:#f8faf4; --surface2:#ffffff;
+  --ink:#152219; --muted:#526155; --line:#c9d2c0;
+  --green:#1d4a32; --green2:#2e6b47; --lime:#c6e265; --orange:#e86a2c; --orange-ink:#9a3d10;
+  --gold:#f2c14e; --note-bg:#fff3d6; --note-ink:#5c4210; --note-line:#e3c878;
+  --shadow:0 24px 60px rgba(21,34,25,.16); --radius:22px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1510; --bg2:#122017; --surface:#16231a; --surface2:#1a2a1f;
+    --ink:#edf3e8; --muted:#a9bda9; --line:#2c4032;
+    --green:#9fd3ae; --green2:#7fb98f; --lime:#c6e265; --orange:#ff8a4d; --orange-ink:#ffb287;
+    --note-bg:#2c2410; --note-ink:#f0d48a; --note-line:#6b5722;
+    --shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.02;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* portfolio */
+.mockbar{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--bg);border-bottom:3px solid var(--lime)}
+@media (prefers-color-scheme:dark){.mockbar{background:#060b08;color:#edf3e8}}
+.mockbar-in{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:10px 0}
+.mockbar strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1rem}
+.mockbar .verdict{font-size:.9rem;opacity:.88;max-width:620px}
+.toggle{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px}
+.toggle button{min-height:38px;border:0;border-radius:999px;padding:8px 16px;font:600 .88rem "Public Sans",sans-serif;cursor:pointer;background:transparent;color:inherit}
+.toggle button[aria-pressed="true"]{background:var(--lime);color:#152219}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 8px}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.35rem;text-decoration:none}
+.brand span{color:var(--orange)}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a{text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.navlinks a:hover{background:var(--bg2)}
+.navlinks a.cta{background:var(--green);color:#f4f8ee}
+@media (prefers-color-scheme:dark){.navlinks a.cta{background:var(--lime);color:#152219}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center;padding:44px 0 56px}
+.hero>*{min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font:600 .8rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--green2);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;max-width:100%;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--orange);flex:none}
+.hero h1{font-size:clamp(2.7rem,6.2vw,4.9rem);font-weight:800;margin:20px 0 18px}
+.hero h1 em{font-style:normal;color:var(--green2);box-shadow:inset 0 -.32em 0 var(--lime)}
+@media (prefers-color-scheme:dark){.hero h1 em{box-shadow:inset 0 -.32em 0 rgba(198,226,101,.35)}}
+.lede{font-size:1.16rem;color:var(--muted);max-width:34em}
+.lede strong{color:var(--ink)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);cursor:pointer;font-size:1rem;font-family:"Public Sans",sans-serif}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.proof{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.proof span{font:500 .82rem "IBM Plex Mono",monospace;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--surface)}
+
+/* product mock */
+.stage{position:relative}
+.browser{background:#eef6ff;color:#10233f;border:1.5px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;transform:rotate(1.2deg)}
+.browser-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid #c7dcf5;background:#dbeafe}
+.browser-bar i{width:11px;height:11px;border-radius:50%;background:var(--line);display:block}
+.browser-bar i:first-child{background:var(--orange)} .browser-bar i:nth-child(2){background:var(--gold)} .browser-bar i:nth-child(3){background:var(--green2)}
+.browser-bar .url{margin-left:8px;font:500 .78rem "IBM Plex Mono",monospace;color:var(--muted);background:var(--bg);border-radius:8px;padding:5px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.screen{padding:22px}
+.screen-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}
+.screen-head h3{font-size:1.45rem}
+.screen-head p{color:var(--muted);font-size:.92rem;margin-top:4px}
+.pill{flex:none;font:600 .72rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;background:#2563eb;color:#fff;border-radius:999px;padding:6px 11px}
+.help-card{border:1.5px solid #c7dcf5;border-radius:18px;padding:16px;margin-bottom:12px;background:#fff}
+.help-card.top{border-color:#2563eb;background:linear-gradient(135deg,#fff,#dbeafe)}
+.help-card h4{margin:0 0 4px;font-size:1.02rem}
+.help-card p{color:var(--muted);font-size:.9rem}
+.help-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.help-meta span{font:500 .74rem "IBM Plex Mono",monospace;background:var(--bg);border-radius:999px;padding:5px 10px}
+.screen-cta{display:flex;gap:10px;margin-top:16px}
+.screen-cta span{flex:1;text-align:center;border-radius:13px;padding:13px 10px;font-weight:700;font-size:.92rem}
+.screen-cta .go{background:#2563eb;color:#fff}
+@media (prefers-color-scheme:dark){.screen-cta .go{background:var(--lime);color:#152219}}
+.screen-cta .alt{border:1.5px solid var(--line)}
+.sticker{position:absolute;left:-14px;bottom:-20px;background:var(--orange);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;border-radius:16px;padding:13px 18px;transform:rotate(-3deg);box-shadow:var(--shadow);max-width:250px;line-height:1.25}
+.sticker small{display:block;font-family:"Public Sans",sans-serif;font-weight:500;font-size:.8rem;opacity:.92;margin-top:3px}
+
+/* notes */
+.note{display:none;background:var(--note-bg);color:var(--note-ink);border:1.5px dashed var(--note-line);border-radius:16px;padding:15px 18px;font-size:.93rem;margin-top:18px}
+.note b{font-family:"IBM Plex Mono",monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:5px}
+body.notes-on .note{display:block}
+
+/* sections */
+section{padding:58px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:800;max-width:14em}
+.sec-head p{color:var(--muted);max-width:32em}
+.kicker{font:600 .8rem "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:12px}
+
+/* verdict strip */
+.verdict-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vcard{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:24px}
+.vcard .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2rem;color:var(--green2)}
+.vcard h3{font-size:1.22rem;margin:8px 0}
+.vcard p{color:var(--muted);font-size:.96rem}
+
+/* work */
+.work-lead{background:var(--green);color:#f2f7ec;border-radius:30px;padding:clamp(24px,4.5vw,48px);box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.work-lead{background:#1c3a28}}
+.work-lead .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tag{font:600 .76rem "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px}
+.tag.hot{background:var(--lime);color:#22300f;border-color:var(--lime)}
+.work-lead h3{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800;max-width:16em}
+.work-lead .sub{margin-top:16px;font-size:1.1rem;color:#d7e6d2;max-width:44em}
+.flow-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 18px}
+.flow-tabs button{min-height:46px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:inherit;font:700 .95rem "Public Sans",sans-serif;padding:11px 20px;cursor:pointer}
+.flow-tabs button[aria-selected="true"]{background:#f2f7ec;color:#1d4a32;border-color:#f2f7ec}
+.flow-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:26px}
+.flow-panel h4{margin:0 0 10px;font-family:"Bricolage Grotesque",sans-serif;font-size:1.4rem}
+.flow-panel p{color:#d7e6d2}
+.flow-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.flow-steps li{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,.18);border-radius:14px;padding:13px 15px;font-size:.96rem}
+.flow-steps b{flex:none;width:27px;height:27px;border-radius:50%;background:var(--lime);color:#22300f;display:grid;place-items:center;font-size:.85rem}
+.disclaimer{margin-top:24px;font-size:.88rem;color:#c4d8bf;border-top:1px solid rgba(255,255,255,.22);padding-top:18px;max-width:58em}
+.disclaimer strong{color:#fff}
+
+.work-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.work-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:12px}
+.work-card .status{align-self:flex-start;font:600 .76rem "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:7px 13px;background:var(--bg2);color:var(--green2);border:1px solid var(--line)}
+.work-card .status.soon{background:var(--note-bg);color:var(--note-ink);border-color:var(--note-line)}
+.work-card h3{font-size:1.6rem}
+.work-card p{color:var(--muted)}
+.work-card ul{margin:4px 0 0;padding-left:20px;color:var(--muted)}
+.work-card li{margin:6px 0}
+.work-card .proves{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:.94rem}
+.work-card .proves b{color:var(--green2)}
+
+/* transfer */
+.transfer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1.5px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.trow{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.trow:nth-last-child(-n+2){border-bottom:0}
+.trow:nth-child(odd){border-right:1px solid var(--line)}
+.trow .from{font-weight:700}
+.trow .from small{display:block;font-weight:400;color:var(--muted);font-size:.87rem;margin-top:2px}
+.trow .arrow{color:var(--orange);font-weight:800;font-size:1.2rem}
+.trow .to{color:var(--green2);font-weight:700}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pstep{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:22px 19px}
+.pstep .n{font:600 .8rem "IBM Plex Mono",monospace;color:var(--orange-ink)}
+.pstep h3{font-size:1.15rem;margin:9px 0 8px}
+.pstep p{color:var(--muted);font-size:.92rem}
+
+/* about + looking */
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px}
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:30px}
+.panel h3{font-size:1.7rem;margin-bottom:14px}
+.panel p{color:var(--muted);margin-bottom:13px}
+.panel p strong{color:var(--ink)}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checklist li{display:flex;gap:12px;align-items:flex-start}
+.checklist .box{flex:none;width:24px;height:24px;border-radius:8px;background:var(--lime);color:#22300f;display:grid;place-items:center;font-weight:800;font-size:.85rem;margin-top:1px}
+.checklist small{display:block;color:var(--muted)}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg);border-radius:30px;padding:clamp(28px,5vw,54px);text-align:left;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.contact{background:#060b08;color:#edf3e8;border:1.5px solid var(--line)}}
+.contact h2{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800;max-width:15em}
+.contact h2 em{font-style:normal;color:var(--lime)}
+.contact p{margin-top:16px;opacity:.85;max-width:40em;font-size:1.06rem}
+.contact-slots{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.slot{border:1.5px dashed rgba(255,255,255,.45);border-radius:999px;padding:13px 22px;font-weight:700;min-height:50px;display:inline-flex;align-items:center}
+.slot.filled{background:var(--lime);color:#152219;border:1.5px solid var(--lime)}
+footer{padding:34px 0 44px;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+
+.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.phone{background:#eef6ff;color:#10233f;border-radius:28px;padding:20px;border:1px solid #b9d4f2;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.phone .label{font:600 .72rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.07em;color:#2563eb}
+.phone h4{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;line-height:1.05;margin:10px 0 8px}
+.phone p{color:#42566f;font-size:.92rem}
+.amount{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;margin:14px 0 2px}
+.mini{border:1.5px solid #c7dcf5;border-radius:16px;padding:13px;margin-top:12px;background:#fff}
+.mini b{display:block;margin-bottom:3px}.mini span{color:#42566f;font-size:.88rem}
+.cta-line{margin-top:14px;background:#2563eb;color:#fff;text-align:center;border-radius:14px;padding:13px;font-weight:700}
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.ba{border:1.5px solid var(--line);border-radius:18px;padding:16px;background:var(--bg)}
+.ba.before{background:#f3f4f1;color:#333}.ba.after{background:#eef6ff;color:#10233f;border-color:#b9d4f2}
+.ba .label{font:600 .72rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.07em}
+.ba h4{font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem;margin:8px 0}
+.ba p{font-size:.9rem;color:inherit;opacity:.82}
+.ba .bar{height:10px;border-radius:999px;background:#d7dde5;margin:12px 0;overflow:hidden}.ba .bar i{display:block;height:100%;background:#2563eb;border-radius:999px}
+.ba .chip{display:inline-block;border-radius:999px;padding:6px 10px;background:#fff;border:1px solid #c7dcf5;font-size:.82rem;font-weight:700;margin-top:10px}
+.warn{border-color:#e3c878;background:#fff3d6}.warn b{color:#5c4210}
+.walk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.walk-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:24px}
+.walk-card h4{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;margin:0 0 10px}
+.walk-card p,.walk-card li{color:#d7e6d2}.walk-card ul{margin:0;padding-left:20px}.walk-card li{margin:7px 0}
+.map{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.map span{background:#f2f7ec;color:#1d4a32;border-radius:999px;padding:8px 12px;font-weight:700;font-size:.88rem}
+.map i{font-style:normal;color:#c6e265;font-weight:800}
+
+.iphone{width:min(340px,100%);margin:0 auto;background:linear-gradient(145deg,#334155,#0b1220 55%,#64748b);border-radius:52px;padding:11px;box-shadow:0 28px 60px rgba(0,0,0,.28)}
+.iphone-screen{background:#f7fbff;color:#10233f;border-radius:34px;overflow:hidden;height:600px;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Public Sans",sans-serif}
+.ios-status{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 6px;font-size:.78rem;font-weight:700}
+.ios-island{width:118px;height:28px;background:#0b1220;border-radius:0 0 18px 18px;margin:-12px auto 0}
+.app-head{padding:18px 20px 10px;min-height:132px}.app-head small{color:#2563eb;font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:.68rem}.app-head h4{font-size:1.42rem;line-height:1.05;margin:6px 0}.app-head p{color:#52677f;font-size:.92rem}
+.app-body{padding:8px 16px 16px;display:flex;flex-direction:column;gap:12px;flex:1}.app-body .app-btn{margin-top:auto;min-height:52px;font-size:.98rem}
+.app-card{background:#fff;border:1px solid #d7e6f7;border-radius:20px;padding:16px;min-height:86px;box-shadow:0 10px 24px rgba(37,99,235,.08)}
+.app-card b{display:block;margin-bottom:4px}.app-card span{color:#52677f;font-size:.9rem}
+.app-btn{border:0;border-radius:16px;padding:14px 16px;background:#2563eb;color:#fff;font-weight:800;cursor:pointer;width:100%}
+.app-btn.secondary{background:#e8f1ff;color:#1d4ed8}
+.ios-tabs{height:64px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:4px;padding:8px 12px 14px;border-top:1px solid #d7e6f7;background:rgba(255,255,255,.92);text-align:center;font-size:.72rem;font-weight:700;color:#64748b}
+.ios-tabs b{color:#2563eb}
+.proto-note{color:#d7e6d2;text-align:center;margin-top:14px;font-size:.92rem}
+.macbook{background:#111827;border-radius:24px;padding:12px;box-shadow:0 24px 50px rgba(0,0,0,.22)}
+.mac-screen{background:#f8fafc;color:#0f172a;border-radius:16px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Public Sans",sans-serif}
+.mac-bar{display:flex;gap:7px;align-items:center;padding:11px 14px;background:#e2e8f0;font-size:.8rem;color:#475569}.mac-bar i{width:11px;height:11px;border-radius:50%;background:#cbd5e1;display:block}.mac-bar i:first-child{background:#f87171}.mac-bar i:nth-child(2){background:#fbbf24}.mac-bar i:nth-child(3){background:#34d399}
+.mac-body{padding:18px;display:grid;gap:12px}.mac-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+@media(max-width:700px){.mac-grid{grid-template-columns:1fr}.iphone-screen{min-height:520px}}
+
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.case-panel{background:var(--surface);border:1.5px solid var(--line);border-radius:30px;padding:26px}
+.case-panel h3{font-size:1.8rem;margin-bottom:10px}.case-panel p{color:var(--muted);margin-bottom:18px}
+.phone-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.phone-pair .iphone{width:100%}
+.before-screen{background:#f3f4f6!important;color:#111827!important}.before-screen .app-head small{color:#6b7280}.before-screen .app-card{border-color:#d1d5db;box-shadow:none}.before-screen .app-btn{background:#111827}.before-screen .ios-tabs b{color:#111827}
+.uni-before{background:#f4f1ea;color:#1f2937}.uni-after{background:#f8fafc;color:#0f172a}
+.uni-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 18px;background:#12355b;color:#fff;font-weight:800}
+.uni-body{padding:18px;display:grid;gap:14px}.uni-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.uni-card{background:#fff;border:1px solid #d8dee8;border-radius:14px;padding:16px}.uni-card b{display:block;margin-bottom:6px}.uni-card span{color:#64748b;font-size:.9rem}
+.nudge-strip{border:2px dashed #f59e0b;background:#fffbeb;border-radius:16px;padding:16px}.nudge-strip b{color:#92400e}
+@media(max-width:900px){.case-grid,.phone-pair,.uni-grid{grid-template-columns:1fr}.iphone-screen{height:560px}}
+.device-img{width:100%;height:auto;display:block;border-radius:48px;clip-path:inset(0 round 48px);background:transparent;cursor:pointer}.copy-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+#copyMsg{font-weight:600;color:var(--green2);font-size:.94rem}
+
+.groove-stage{background:#ece9e0;border:1.5px solid var(--line);border-radius:26px;padding:18px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.groove-stage figure{margin:0}
+.groove-stage img{width:100%;height:auto;display:block;border-radius:18px}
+.groove-stage figcaption{margin-top:10px;color:var(--muted);font-size:.94rem;line-height:1.45}
+.groove-stage figcaption b{color:var(--ink)}
+.groove-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.groove-step{background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.groove-step b{display:block;color:var(--green2);margin-bottom:5px}
+.groove-step span{color:var(--muted);font-size:.92rem}
+.groove-decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.groove-decisions ul{margin:0;padding-left:20px;color:var(--muted)}
+.groove-decisions li{margin:7px 0}
+@media(max-width:900px){.groove-stage,.groove-flow,.groove-decisions{grid-template-columns:minmax(0,1fr)}}
+.nudge-stage{background:#ece9e0;border:1.5px solid var(--line);border-radius:26px;padding:18px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.nudge-stage figure{margin:0}.nudge-stage img{width:100%;height:auto;display:block;border-radius:18px}
+.nudge-stage figcaption{margin-top:10px;color:var(--muted);font-size:.94rem;line-height:1.45}.nudge-stage figcaption b{color:var(--ink)}
+.nudge-decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.nudge-decisions ul{margin:0;padding-left:20px;color:var(--muted)}.nudge-decisions li{margin:7px 0}
+@media(max-width:900px){.nudge-stage,.nudge-decisions{grid-template-columns:minmax(0,1fr)}}
+
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:26px}
+  .hero h1{font-size:clamp(2.35rem,11vw,3.2rem)}
+  .stage{margin:14px 0 34px;min-width:0}
+  .browser{transform:none}
+  .mockbar .verdict{max-width:100%}
+  .toggle{flex-wrap:wrap}
+  .verdict-grid,.work-grid,.split,.screens,.walk,.before-after{grid-template-columns:minmax(0,1fr)}
+  .flow-panel{grid-template-columns:minmax(0,1fr)}
+  .transfer{grid-template-columns:minmax(0,1fr)}
+  .trow{border-right:0!important}
+  .trow:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+  .trow:last-child{border-bottom:0}
+  .process{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pstep:last-child{grid-column:1/-1}
+  .navlinks a:not(.cta){display:none}
+}
+@media (max-width:520px){
+  .process{grid-template-columns:minmax(0,1fr)}
+  .trow{grid-template-columns:minmax(0,1fr);gap:6px}
+  .trow .arrow{transform:rotate(90deg);justify-self:start}
+  .sticker{left:2px}
+  .screen{padding:17px}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <nav aria-label="Portfolio">
+    <a class="brand" href="#top">Tamiera<span>.</span></a>
+    <div class="navlinks">
+      <a href="#case-studies">Case Studies</a>
+      <a href="#experience">Experience</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="Tamiera-Guidry-UX-Product-Design-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="cta" href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="hero" id="top">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Associate product and UX designer</span>
+      <h1>Entry level in title. <em>Not entry level</em> in product problems.</h1>
+      <p class="lede">I design calmer systems for messy, high stakes moments. My background is <strong>affordable housing operations and host success</strong>, where I learned to spot where a product warns people instead of helping them. Now I am finishing my bachelor&rsquo;s degree, with six classes left, and building toward product design.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#case-studies">See case studies</a>
+        <a class="btn ghost" href="Tamiera-Guidry-UX-Product-Design-Resume.pdf" target="_blank" rel="noopener">View resume</a>
+      </div>
+      <div class="proof" aria-label="Background highlights">
+        <span>Affordable housing operations</span>
+        <span>Complex support and host success</span>
+        <span>SQL</span>
+        <span>Jira</span>
+        <span>UX coursework</span>
+        <span>Based in Louisiana &bull; Open to relocation</span>
+      </div>
+    </div>
+
+    <div class="stage" aria-label="Preview of the Stability Support concept">
+      <div class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="url">stability-support concept prototype</span></div>
+        <div class="screen">
+          <div class="screen-head">
+            <div>
+              <h3>Help before the balance grows</h3>
+              <p>Local assistance matched to your state and situation.</p>
+            </div>
+            <span class="pill">Concept</span>
+          </div>
+          <div class="help-card top">
+            <h4>Emergency rental assistance</h4>
+            <p>Programs that can cover part of an overdue balance.</p>
+            <div class="help-meta"><span>State filtered</span><span>Eligibility basics</span><span>Apply steps</span></div>
+          </div>
+          <div class="help-card">
+            <h4>Flexible payment arrangement</h4>
+            <p>Split what is due into a plan you choose, with clear dates.</p>
+            <div class="help-meta"><span>No surprise fees</span><span>Reminder by text</span></div>
+          </div>
+          <div class="screen-cta"><span class="go">Explore my options</span><span class="alt">Talk to support</span></div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="case-studies" aria-labelledby="case-h">
+    <div class="sec-head"><div><p class="kicker">Case studies</p><h2 id="case-h">Before, after, and the decision between them.</h2></div><p>Three product surfaces, shown in device and dashboard frames so the design work reads separately from this portfolio.</p></div>
+    <div class="case-grid">
+      <article class="case-panel"><h3>Stability Support</h3><p>Generic housing balance pattern before, recovery path after. No employer screenshot, no member data, no copied dashboard.</p><div class="phone-pair"><img class="device-img" src="stability-before.png" alt="Before housing balance screen showing overdue warning and pay now"><img class="device-img" src="stability-after.png" alt="After Stability Support screen showing matched help, plan preview, and human backup"></div></article>
+      <article class="case-panel" style="grid-column:1/-1" id="student-nudge"><h3>Student Nudge System</h3><p>Fictional self-paced university dashboard before, team wireframe after, shown in Mac desktop frames. Sample student data only, no personal student data.</p>
+        <div class="nudge-stage" aria-label="Student Nudge System Mac desktop before and after screens">
+          <figure><img src="nudge-before.png" alt="Mac desktop browser before screen for a fictional self-paced university dashboard showing mentor, term progress, program progress, courses, and financial summary with sample data only"><figcaption><b>Before.</b> The dashboard shows progress and courses, but no daily next step, no pace warning, and no clear signal for which course needs attention first.</figcaption></figure>
+          <figure><img src="nudge-after.png" alt="Mac desktop browser after screen for Student Nudge System showing daily nudge strip, mentor visibility note, on pace pill, course pace indicators, expected pace marker, behind pace flag, and tiny next step"><figcaption><b>After.</b> Daily nudge strip, mentor visibility, pace indicators, expected pace marker, at-risk course flag, and one tiny next step are woven into the home dashboard.</figcaption></figure>
+        </div>
+        <div class="nudge-decisions"><ul><li>Daily nudge names one 20 minute action instead of a generic reminder.</li><li>Per-course next step sits beside View Course so starting feels smaller than catching up.</li><li>Expected pace marker makes behind pace visible before term risk grows.</li></ul><ul><li>Mentor visibility is transparent: your mentor sees nudge activity and only reaches out if you ask.</li><li>Streak and milestone celebrations point to the next step, never a dead end.</li><li>Opt-in onboarding lets students choose reminder types so support feels chosen.</li></ul></div>
+        <p style="margin-top:14px"><b>See it:</b> <a href="https://www.figma.com/proto/aWtoSedgCr0hhDFXMlxtzN/Team-2--Student-Pacing?node-id=420-148&starting-point-node-id=58%3A90&t=2OWs2v6yNQIn7M5G-1" target="_blank" rel="noopener">open the Figma prototype</a>.</p>
+      </article>
+      <article class="case-panel" style="grid-column:1/-1" id="groovetop">
+        <span class="status" style="display:inline-block;font:600 .76rem 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:7px 13px;background:var(--bg2);color:var(--green2);border:1px solid var(--line);margin-bottom:14px">Clickable prototype</span>
+        <h3>Groovetop: pet adoption matched to your actual life</h3>
+        <p>Most pet search starts with breed and a photo, then leaves people to guess whether that animal fits their home, schedule, and energy. Groovetop flips the order. A short lifestyle filter comes first, results are sorted by match, and every profile explains in plain language why that pet fits your life before you fall for a face.</p>
+        <div class="groove-stage" aria-label="Groovetop finished Mac browser screens">
+          <figure>
+            <img src="groovetop-signin.png" alt="Groovetop Mac browser sign in screen saying Welcome back, with saved pets and shelter messages beside a finished photo of a woman holding an orange kitten">
+            <figcaption><b>Welcome back.</b> Mac browser sign in for saved pets and shelter messages, with finished pet photography setting the emotional tone before browsing.</figcaption>
+          </figure>
+          <figure>
+            <img src="groovetop-browse.jpg" alt="Groovetop Mac browser browse screen saying 248 pets fit your life, ranked by lifestyle match, with lifestyle filters, finished pet photos, and match percentages on every card">
+            <figcaption><b>248 pets fit your life.</b> Lifestyle filter on the left, results ranked by lifestyle match, and finished pet photos with match percentages on every card.</figcaption>
+          </figure>
+        </div>
+        <p style="margin-top:14px">Shown in a Mac browser presentation: sign in first, then browse with your lifestyle, energy level, size, and good with kids filters already shaping the results.</p>
+        <div class="groove-flow" aria-label="Groovetop flow from welcome to confirmation">
+          <div class="groove-step"><b>1. Welcome</b><span>Start with how you live, not just what breed you want.</span></div>
+          <div class="groove-step"><b>2. Lifestyle filter</b><span>Dogs, medium, calm, apartment friendly, and time you can give each day.</span></div>
+          <div class="groove-step"><b>3. Matched results</b><span>248 pets fit your life, sorted by match, with a match percentage on every card.</span></div>
+          <div class="groove-step"><b>4. Profile and confirmation</b><span>Why this pet fits your life, then a clear confirmation step to meet them.</span></div>
+        </div>
+        <div class="groove-decisions">
+          <div>
+            <h4 style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem;margin:0 0 10px">Problem and design challenge</h4>
+            <ul>
+              <li>Adoption is emotional, but a bad lifestyle fit is how pets get returned. The design had to slow the scroll down just enough to check fit without killing the joy.</li>
+              <li>A match percentage alone is a claim. The profile has to earn it with reasons a first time adopter can understand.</li>
+              <li>Filters had to feel like describing your life, not filling out a form.</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem;margin:0 0 10px">Key design decisions</h4>
+            <ul>
+              <li>Lifestyle filter first: size, energy, and home type before endless scrolling.</li>
+              <li>Match percentage on every card, sorted by match, so the best fits surface first.</li>
+              <li>Why Biscuit fits your life panel: calm energy suits your 1 to 3 hours a day, happy in apartments and smaller homes, gets along great with other pets.</li>
+              <li>Plain tags like apartment friendly and calm energy, repeated from filter to card to profile so the language stays consistent.</li>
+              <li>Confirmation screen that closes the loop after choosing a pet, so the next step is never a mystery.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="copy-row">
+          <a class="btn primary" href="https://www.figma.com/proto/PXuMWnMtX2DpGW9cLiAYcw/Gro0vetop?node-id=31-2148&t=Re8pTdAX3R3d3CbG-1" target="_blank" rel="noopener">Open clickable Figma prototype</a>
+          <span style="color:var(--muted);font-size:.94rem">Independent concept prototype. Fictional pets and match data, no invented research or adoption metrics.</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Selected work</p>
+        <h2 id="work-h">Stability Support</h2>
+      </div>
+      <p>An independent concept exploring how affordable housing platforms can help residents stabilize earlier while giving providers a humane workflow.</p>
+    </div>
+
+    <article class="work-lead">
+      <div class="tags">
+        <span class="tag hot">Lead case study</span>
+        <span class="tag">Independent concept</span>
+        <span class="tag">Two sided flows</span>
+        <span class="tag">Systems thinking</span>
+      </div>
+      <h3>Stability Support: help residents recover before a balance becomes a housing loss.</h3>
+      <p class="sub">Working in affordable housing operations, I kept seeing the same gap. When residents fell behind, the experience focused on the overdue balance, not on helping them stabilize. Providers also lacked a clear, humane way to track outreach and share help. This concept explores both sides of that moment.</p>
+
+      <div class="flow-tabs" role="tablist" aria-label="Case study flows">
+        <button role="tab" aria-selected="true" data-flow="resident">Resident flow</button>
+        <button role="tab" aria-selected="false" data-flow="provider">Provider flow</button>
+        <button role="tab" aria-selected="false" data-flow="system">System view</button>
+      </div>
+
+      <div class="flow-panel" id="flowPanel" role="tabpanel"></div>
+
+      <div class="before-after" aria-label="Generic before and after housing balance experience">
+        <article class="ba before"><span class="label">Before: warning only</span><h4>Balance overdue</h4><p>Amount due, due date, pay now. No assistance match, no plan preview, no human path. The resident is left to panic or avoid.</p><div class="bar"><i style="width:28%;background:#9aa3ad"></i></div><span class="chip">Pay now</span></article>
+        <article class="ba after"><span class="label">After: recovery path</span><h4>Help before the balance grows</h4><p>State filtered assistance, split payment dates, reminder controls, and support handoff appear before penalties dominate.</p><div class="bar"><i style="width:72%"></i></div><span class="chip">Explore my options</span></article>
+      </div>
+
+      <div class="screens" aria-label="Stability Support iPhone prototype screens"><img class="device-img" src="stability-support.png" alt="Stability Support resident help screen"><img class="device-img" src="stability-plan.png" alt="Stability Support payment plan screen"><img class="device-img" src="stability-provider.png" alt="Stability Support provider outreach screen"></div>
+      <p class="proto-note" id="protoNote">Resident help, payment plan, and provider outreach: one system, three moments.</p>
+
+      <div class="walk" aria-label="Case study walkthrough">
+        <article class="walk-card"><h4>Problem and operational insight</h4><p>In housing operations, late balances often trigger warnings before help. Stability Support flips that order: surface assistance early, give residents a calm path to stabilize, and give providers a workflow that tracks outreach without turning support into pressure.</p><div class="map"><span>Balance alert</span><i>&rarr;</i><span>Assistance match</span><i>&rarr;</i><span>Payment plan</span><i>&rarr;</i><span>Provider follow up</span></div></article>
+        <article class="walk-card"><h4>Key design decisions</h4><ul><li>Show help before punishment so the first action is recovery, not fear.</li><li>Show split payment dates upfront to reduce anxiety and prevent surprise.</li><li>Route ineligible residents to another option instead of ending the flow.</li><li>Keep provider outreach editable so support stays human and accountable.</li></ul></article>
+        <article class="walk-card"><h4>Edge cases and states</h4><ul><li>Resident does not qualify for a state grant.</li><li>Assistance directory data is stale or missing an owner.</li><li>Promise to pay is missed and needs a supportive reset.</li><li>Resident needs a human handoff instead of self service.</li></ul></article>
+        <article class="walk-card"><h4>Next steps: usability testing plan</h4><ul><li>Task 1: Find help for an overdue balance without calling support.</li><li>Task 2: Choose a payment plan and explain the dates back.</li><li>Task 3: Provider sends outreach and logs a promise to pay.</li></ul></article>
+      </div>
+
+      <p class="disclaimer"><strong>Independent concept project</strong> using fictional data to explore two sided affordable housing workflows.</p>
+    </article>
+
+    <div class="work-grid">
+      <article class="work-card">
+        <span class="status">UX design internship</span>
+        <h3>Student Nudge and Progress System</h3>
+        <p>Team internship project, June to August 2026, designed with three other students for a self-paced online university. The problem was simple and real: students were not getting enough timely reminders to stay on pace, so small delays could quietly become term risk.</p>
+        <ul>
+          <li>Daily nudge strip with one tiny next step, such as review one chapter and take a practice quiz in about 20 minutes.</li>
+          <li>Pace indicators on the home dashboard and degree plan, naming the one at-risk course before it drags the term down.</li>
+          <li>Course tracker with actual versus expected progress, chapter checklist, days left, and a single clear start action.</li>
+          <li>Milestone celebrations, streaks, coach digest options, and onboarding choices so reminders feel chosen, not imposed.</li>
+        </ul>
+        <div class="nudge-stage" style="grid-template-columns:minmax(0,1fr)" aria-label="Student Nudge System Mac desktop after screen"><figure><img src="nudge-after.png" alt="Mac desktop browser after screen for Student Nudge System showing daily nudge, pace indicators, mentor visibility, and per-course next step"><figcaption><b>Mac desktop after.</b> Daily nudge, pace indicators, mentor visibility, at-risk flag, and tiny next step in one dashboard. <a href="https://www.figma.com/proto/aWtoSedgCr0hhDFXMlxtzN/Team-2--Student-Pacing?node-id=420-148&starting-point-node-id=58%3A90&t=2OWs2v6yNQIn7M5G-1" target="_blank" rel="noopener">Open the Figma prototype</a>.</figcaption></figure></div>
+        <p class="proves"><b>My role:</b> team wireframing, flow structure, nudge logic, and explaining why the smallest next step matters more than another generic reminder. Accepted for a second part-time internship January 4 to 29, 2027.</p>
+      </article>
+      <article class="work-card">
+        <span class="status">Clickable prototype</span>
+        <h3>Groovetop Pet Adoption</h3>
+        <p>Consumer Mac web concept that matches pets to lifestyle before breed. Welcome back sign in, lifestyle filter, 248 pets ranked by match percentage, finished pet photos, a profile that explains why Biscuit fits your life, and a confirmation step.</p>
+        <ul>
+          <li>Apartment friendly and calm energy tags carry from filter to card to profile.</li>
+          <li>Match reasons in plain language, not just a percentage.</li>
+        </ul>
+        <p class="proves"><b>See it:</b> <a href="#groovetop">Groovetop case study</a> or <a href="https://www.figma.com/proto/PXuMWnMtX2DpGW9cLiAYcw/Gro0vetop?node-id=31-2148&t=Re8pTdAX3R3d3CbG-1" target="_blank" rel="noopener">open the Figma prototype</a>.</p>
+      </article>
+      <article class="work-card">
+        <span class="status">Education and recognition</span>
+        <h3>Final six classes</h3>
+        <p>B.S. in User Experience Design in progress at Western Governors University, with capstone scheduled for February 2027. Multiple awards for exemplary work on individual assignments and completed classes.</p>
+        <p class="proves"><b>Credentials:</b> Google UX Design Professional Certificate and CompTIA A+.</p>
+      </article>
+      <article class="work-card">
+        <span class="status soon">Coming February 2027</span>
+        <h3>WGU Capstone and Team Product Sprint</h3>
+        <p>Two additional case studies are in progress: my WGU capstone and the January 2027 team internship final presentation. They will be added after the work is complete and reviewed.</p>
+        <p class="proves"><b>Signal:</b> active reps, honest labeling, no placeholder metrics.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Transferable experience</p>
+        <h2 id="exp-h">What operations taught me that design school cannot.</h2>
+      </div>
+      <p>My operations background gives me firsthand insight into the people, policies, and constraints behind complex product experiences.</p>
+    </div>
+    <div class="transfer">
+      <div class="trow"><div class="from">Affordable housing operations<small>Resident stability, payment friction, support workflows</small></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="to">Domain insight and service design</div></div>
+      <div class="trow"><div class="from">Host success and complex support<small>Pattern recognition across repeated user pain</small></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="to">Problem framing and user empathy</div></div>
+      <div class="trow"><div class="from">SQL and reporting<small>Reading data before forming an opinion</small></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="to">Metrics thinking and honest measurement</div></div>
+      <div class="trow"><div class="from">Jira and cross team work<small>Tickets, handoffs, and stakeholder reality</small></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="to">Designing inside real constraints</div></div>
+      <div class="trow"><div class="from">Process design<small>Turning repeated chaos into a clear workflow</small></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="to">Flows, states, and edge cases</div></div>
+      <div class="trow"><div class="from">UX coursework, final six classes<small>Degree in progress, capstone February 2027</small></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="to">Research and interaction fundamentals</div></div>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="proc-h">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">How I work</p>
+        <h2 id="proc-h">Notice the pattern. Map the system. Earn the claim.</h2>
+      </div>
+      <p>I start with real user pain, map the system around it, prototype early, and measure honestly.</p>
+    </div>
+    <div class="process">
+      <article class="pstep"><div class="n">Step 1</div><h3>Notice</h3><p>Start from repeated pain in real operations, not from a redesign prompt.</p></article>
+      <article class="pstep"><div class="n">Step 2</div><h3>Map</h3><p>Draw every actor, handoff, and failure state before drawing screens.</p></article>
+      <article class="pstep"><div class="n">Step 3</div><h3>Prototype</h3><p>Make the flow clickable early so the argument can be tested, not just admired.</p></article>
+      <article class="pstep"><div class="n">Step 4</div><h3>Question</h3><p>Name assumptions, plan usability checks, and revise where the flow breaks.</p></article>
+      <article class="pstep"><div class="n">Step 5</div><h3>Measure honestly</h3><p>Define success before claiming impact. No invented metrics, ever.</p></article>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="split">
+      <article class="panel">
+        <p class="kicker">About</p>
+        <h3 id="about-h">Designer in progress, operator by experience.</h3>
+        <p>I came to product design through the support queue, the host call, and the balance that would not move. That path taught me something a classroom cannot: <strong>the interface is only one part of the experience</strong>. Policy, timing, tone, and follow through decide whether a product actually helps.</p>
+        <p>I am finishing my bachelor&rsquo;s degree with six classes left, and my capstone is scheduled for February 2027. I am looking for a team that will mentor my craft while I bring domain insight, systems thinking, and data fluency from day one.</p>
+      </article>
+      <article class="panel">
+        <p class="kicker">What I am looking for</p>
+        <h3>The right first design role</h3>
+        <ul class="checklist">
+          <li><span class="box" aria-hidden="true">&#10003;</span><div><strong>Associate or junior product or UX designer</strong><small>Entry level title, real product problems, room to grow.</small></div></li>
+          <li><span class="box" aria-hidden="true">&#10003;</span><div><strong>B2B SaaS, housing, fintech, or operations tools</strong><small>Domains where my operations experience is an advantage, not a detour.</small></div></li>
+          <li><span class="box" aria-hidden="true">&#10003;</span><div><strong>Mentorship and shipped reps</strong><small>A team that reviews work honestly and lets me own real surfaces.</small></div></li>
+          <li><span class="box" aria-hidden="true">&#10003;</span><div><strong>Remote or relocation for the right role</strong><small>Based in Louisiana, built for distributed work, open to relocation with company support.</small></div></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="resume" aria-labelledby="resume-h">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Resume</p>
+        <h2 id="resume-h">UX design, operations insight, and technical fluency.</h2>
+      </div>
+      <p>My resume connects affordable housing operations, host success, complex product support, UX coursework, internship experience, SQL, and Jira into one honest entry-level product design story.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn primary" href="Tamiera-Guidry-UX-Product-Design-Resume.pdf" target="_blank" rel="noopener">Open resume PDF</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/tamiera-guidry-b728ba142" target="_blank" rel="noopener">View LinkedIn</a>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h" style="padding-top:10px">
+    <div class="contact">
+      <h2 id="contact-h">Hire the insight. <em>Mentor the craft.</em></h2>
+      <p>I am not asking to skip the entry level reps. I am asking for a fair shot at them, on a team where what I already know about users, operations, and systems counts for something.</p>
+      <div class="contact-slots">
+        <a class="slot filled" href="mailto:Tamieraw96@icloud.com">Tamieraw96@icloud.com</a>
+        <a class="slot" href="https://www.linkedin.com/in/tamiera-guidry-b728ba142" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="slot" href="Tamiera-Guidry-UX-Product-Design-Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Tamiera Guidry</span>
+  <span>Stability Support is an independent concept with fictional data.</span>
+  <span>Capstone scheduled February 2027.</span>
+</footer>
+
+<script>
+(function(){
+  var flows = {
+    resident: {
+      title: "Resident flow: from warning to options",
+      body: "The resident never lands on a dead end. From the finance view, one clear call to action opens a state filtered assistance marketplace, then an organization detail, then a flexible payment arrangement with a confirmation that states exactly what happens next.",
+      steps: ["See the balance with a help first call to action", "Browse assistance filtered by state and need", "Open an organization and read plain language next steps", "Choose a payment arrangement and confirm the plan"]
+    },
+    provider: {
+      title: "Provider flow: outreach without the spreadsheet",
+      body: "Providers start from aging balances, open a resident detail, and send editable text outreach they control. A simulated reply and promise to pay confirmation close the loop, and a shared resources directory keeps help consistent across the team.",
+      steps: ["Review aging balances in one queue", "Open resident detail with full context", "Edit and send humane text outreach", "Track the reply and promise to pay in one place"]
+    },
+    system: {
+      title: "System view: the parts most portfolios skip",
+      body: "The concept also covers how assistance data stays current, how success would be measured without inventing impact, and which ethical safeguards keep a vulnerable moment from becoming a pressure tactic. That is the systems thinking hiring managers screen for.",
+      steps: ["Assistance directory with a maintenance owner", "Success metrics defined before any impact claim", "Safeguards against shaming or coercive copy", "Support handoff when self service is not enough"]
+    }
+  };
+  var panel = document.getElementById("flowPanel");
+  var tabs = document.querySelectorAll(".flow-tabs button");
+  function render(key){
+    var f = flows[key];
+    var items = f.steps.map(function(s,i){ return "<li><b>" + (i+1) + "</b><span>" + s + "</span></li>"; }).join("");
+    panel.innerHTML = "<div><h4>" + f.title + "</h4><p>" + f.body + "</p></div><ol class='flow-steps'>" + items + "</ol>";
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-flow") === key ? "true" : "false"); });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ render(t.getAttribute("data-flow")); });
+  });
+  var notes={assistance:"Next step: state filtered assistance list with eligibility basics and apply steps.",support:"Next step: human support handoff with context already attached.",plan:"Next step: confirmation screen with dates, reminders, and what happens if a payment is missed.",provider:"Next step: resident detail with outreach history and editable supportive message.",nudge:"Next step: chapter opens with practice quiz and progress updates after completion."};
+  document.querySelectorAll("[data-proto]").forEach(function(btn){btn.addEventListener("click",function(){var note=document.getElementById("protoNote"); if(note){note.textContent=notes[btn.getAttribute("data-proto")]||"Prototype step preview."; note.scrollIntoView({behavior:"smooth",block:"center"});}});});
+  render("resident");
+
+})();
+</script>
+</body>
+</html>
